@@ -22,16 +22,19 @@ BuildRequires:	Qt6Core-devel >= 6.2
 BuildRequires:	Qt6Gui-devel >= 6.2
 # audacious-qt/qtaudio part
 BuildRequires:	Qt6Multimedia-devel >= 6.2
+# general-streamtuner
+BuildRequires:	Qt6Network-devel >= 6.2
 # audacious-qt/gl-spectrum-qt part
 BuildRequires:	Qt6OpenGL-devel >= 6.2
 BuildRequires:	Qt6Svg-devel >= 6.2
 BuildRequires:	Qt6Widgets-devel >= 6.2
-#BuildRequires:	Qt6X11Extras-devel >= 6.2
-BuildRequires:	adplug-devel
 BuildRequires:	audacious-devel >= %{audver}
 BuildRequires:	audacious-libs-gtk-devel >= %{audver}
 BuildRequires:	audacious-libs-qt-devel >= %{audver}
+BuildRequires:	gcc >= 5:3.2
 BuildRequires:	gettext-tools >= 0.18.1
+# -std=gnu++17
+BuildRequires:	libstdc++-devel >= 6:7
 BuildRequires:	meson >= 0.59
 BuildRequires:	pkgconfig
 BuildRequires:	rpm-build >= 4.6
@@ -40,8 +43,11 @@ BuildRequires:	xcb-proto
 ### for plugins
 # visualization-gl-spectrum
 BuildRequires:	OpenGL-GLX-devel
-# output-sdlout (could be also SDL-devel >= 1.2.11)
-BuildRequires:	SDL2-devel >= 2.0
+BuildRequires:	OpenGL-devel
+# output-sdlout (could be also SDL2-devel >= 2.0)
+BuildRequires:	SDL3-devel >= 3.2.0
+# input-adplug
+BuildRequires:	adplug-devel
 # input-amidi (>= 1.0), output-alsa (>= 1.0.16)
 BuildRequires:	alsa-lib-devel >= 1.0.16
 # general-ampache
@@ -54,15 +60,16 @@ BuildRequires:	curl-devel >= 7.9.7
 BuildRequires:	flac-devel >= 1.2.1
 # input-aac
 BuildRequires:	faad2-devel >= 2
-# input-ffaudio (libavcodec >= 53.40.0, libavformat >= 53.21.0, libavutil >= 51.27.0)
-BuildRequires:	ffmpeg-devel
+# input-ffaudio (libavcodec >= 58.54.100, libavformat >= 58.29.100, libavutil >= 56.31.100)
+BuildRequires:	ffmpeg-devel >= 4.2
 # input-amidi
 BuildRequires:	fluidsynth-devel >= 2.0.0
+# general-notify
 BuildRequires:	gdk-pixbuf2-devel >= 2.26
 # AUD_COMMON_PROGS (>= 2.32), general-lyricwiki (>= 2.14), general-mpris2 (>= 2.30), transport-gio (>= 2.22)
 BuildRequires:	glib2-devel >= 1:2.32
 # general-hotkey
-BuildRequires:	gtk+2-devel >= 2:2.24
+BuildRequires:	gtk+3-devel >= 3.24
 # output-jack
 %if %{with jack1}
 BuildRequires:	jack-audio-connection-kit-devel < 1.0
@@ -70,6 +77,8 @@ BuildRequires:	jack-audio-connection-kit-devel >= 0.120.1
 %else
 BuildRequires:	jack-audio-connection-kit-devel >= 1.9.7
 %endif
+# general-lyrics-gtk
+BuildRequires:	json-glib-devel >= 1.0
 # output-file
 BuildRequires:	lame-libs-devel
 # input-adplug
@@ -78,16 +87,16 @@ BuildRequires:	libbinio-devel >= 1.4
 %{?with_bs2b:BuildRequires:	libbs2b-devel >= 3.0.0}
 # input-cdaudio-ng
 BuildRequires:	libcddb-devel >= 1.2.1
-BuildRequires:	libcdio-devel >= 0.70
-BuildRequires:	libcdio-paranoia-devel >= 0.70
+BuildRequires:	libcdio-devel >= 0.90
+BuildRequires:	libcdio-paranoia-devel >= 0.90
 # container-cuesheet
-BuildRequires:	libcue-devel
+BuildRequires:	libcue-devel >= 2.0
 # transport-mms
 BuildRequires:	libmms-devel >= 0.3
 # input-modplug
 BuildRequires:	libmodplug-devel
 # input-openmpt
-BuildRequires:	libopenmpt-devel
+BuildRequires:	libopenmpt-devel >= 0.3
 # input-madplug
 BuildRequires:	libmpg123-devel >= 1.12
 # general-notify
@@ -99,12 +108,10 @@ BuildRequires:	opusfile-devel >= 0.4
 BuildRequires:	libogg-devel >= 2:1.0
 # effect-resample, effect-speed-pitch, output-jack
 BuildRequires:	libsamplerate-devel
-# input-sid
-BuildRequires:	libsidplayfp-devel >= 2.0.1
+# input-sid (or libsidplayfp-devel >= 3.0 + libresidfp >= 1.0)
+BuildRequires:	libsidplayfp-devel >= 2.1
 # input-sndfile
 BuildRequires:	libsndfile-devel >= 0.19
-# -std=gnu++11
-BuildRequires:	libstdc++-devel >= 6:4.7
 # input-vorbis (>= 1.0), output-file
 BuildRequires:	libvorbis-devel >= 1:1.0
 # container-xspf
@@ -116,9 +123,9 @@ BuildRequires:	neon-devel >= 0.27
 # general-aosd
 BuildRequires:	pango-devel >= 1:1.14.7
 # output-pipewire
-BuildRequires:	pipewire-devel >= 0.3.26
+BuildRequires:	pipewire-devel >= 0.3.33
 # output-pulseaudio
-BuildRequires:	pulseaudio-devel >= 0.9.9
+BuildRequires:	pulseaudio-devel >= 0.9.11
 # effect-sox-resampler
 BuildRequires:	soxr-devel
 # input-wavpack
@@ -131,60 +138,60 @@ BuildRequires:	xorg-lib-libXcomposite-devel
 BuildRequires:	xorg-lib-libXrender-devel
 # input-console
 BuildRequires:	zlib-devel
-Requires:	audacious-container-asx = %{version}-%{release}
-Requires:	audacious-container-cuesheet = %{version}-%{release}
-Requires:	audacious-container-m3u = %{version}-%{release}
-Requires:	audacious-container-pl = %{version}-%{release}
-Requires:	audacious-container-pls = %{version}-%{release}
-Requires:	audacious-container-xspf = %{version}-%{release}
-Requires:	audacious-effect-audiocompress = %{version}-%{release}
-Requires:	audacious-effect-bitcrusher = %{version}-%{release}
-%{?with_bs2b:Requires:	audacious-effect-bs2b = %{version}-%{release}}
-Requires:	audacious-effect-crossfade = %{version}-%{release}
-Requires:	audacious-effect-crystalizer = %{version}-%{release}
-Requires:	audacious-effect-echo = %{version}-%{release}
-Requires:	audacious-effect-mixer = %{version}-%{release}
-Requires:	audacious-effect-resample = %{version}-%{release}
-Requires:	audacious-effect-silence-removal = %{version}-%{release}
-Requires:	audacious-effect-sox-resampler = %{version}-%{release}
-Requires:	audacious-effect-speed-pitch = %{version}-%{release}
-Requires:	audacious-effect-stereo = %{version}-%{release}
-Requires:	audacious-effect-voice_removal = %{version}-%{release}
-Requires:	audacious-general-aosd = %{version}-%{release}
-Requires:	audacious-general-cd-menu-items = %{version}-%{release}
-Requires:	audacious-general-lirc = %{version}-%{release}
-Requires:	audacious-general-mpris2 = %{version}-%{release}
-Requires:	audacious-general-scrobbler = %{version}-%{release}
-Requires:	audacious-general-song-change = %{version}-%{release}
-Requires:	audacious-input-aac = %{version}-%{release}
-Requires:	audacious-input-adplug = %{version}-%{release}
-Requires:	audacious-input-amidi = %{version}-%{release}
-Requires:	audacious-input-cdaudio-ng = %{version}-%{release}
-Requires:	audacious-input-console = %{version}-%{release}
-Requires:	audacious-input-ffaudio = %{version}-%{release}
-Requires:	audacious-input-flacng = %{version}-%{release}
-Requires:	audacious-input-madplug = %{version}-%{release}
-Requires:	audacious-input-metronom = %{version}-%{release}
-Requires:	audacious-input-modplug = %{version}-%{release}
-Requires:	audacious-input-openmpt = %{version}-%{release}
-Requires:	audacious-input-opus = %{version}-%{release}
-Requires:	audacious-input-psf2 = %{version}-%{release}
-Requires:	audacious-input-sid = %{version}-%{release}
-Requires:	audacious-input-sndfile = %{version}-%{release}
-Requires:	audacious-input-tonegen = %{version}-%{release}
-Requires:	audacious-input-vorbis = %{version}-%{release}
-Requires:	audacious-input-vtx = %{version}-%{release}
-Requires:	audacious-input-wavpack = %{version}-%{release}
-Requires:	audacious-input-xsf = %{version}-%{release}
-Requires:	audacious-output-alsa = %{version}-%{release}
-Requires:	audacious-output-file = %{version}-%{release}
-Requires:	audacious-output-jack = %{version}-%{release}
-Requires:	audacious-output-pipewire = %{version}-%{release}
-Requires:	audacious-output-pulseaudio = %{version}-%{release}
-Requires:	audacious-output-sdlout = %{version}-%{release}
-Requires:	audacious-transport-gio = %{version}-%{release}
-Requires:	audacious-transport-mms = %{version}-%{release}
-Requires:	audacious-transport-neon = %{version}-%{release}
+Requires:	audacious-container-asx%{?_isa} = %{version}-%{release}
+Requires:	audacious-container-cuesheet%{?_isa} = %{version}-%{release}
+Requires:	audacious-container-m3u%{?_isa} = %{version}-%{release}
+Requires:	audacious-container-pl%{?_isa} = %{version}-%{release}
+Requires:	audacious-container-pls%{?_isa} = %{version}-%{release}
+Requires:	audacious-container-xspf%{?_isa} = %{version}-%{release}
+Requires:	audacious-effect-audiocompress%{?_isa} = %{version}-%{release}
+Requires:	audacious-effect-bitcrusher%{?_isa} = %{version}-%{release}
+%{?with_bs2b:Requires:	audacious-effect-bs2b%{?_isa} = %{version}-%{release}}
+Requires:	audacious-effect-crossfade%{?_isa} = %{version}-%{release}
+Requires:	audacious-effect-crystalizer%{?_isa} = %{version}-%{release}
+Requires:	audacious-effect-echo%{?_isa} = %{version}-%{release}
+Requires:	audacious-effect-mixer%{?_isa} = %{version}-%{release}
+Requires:	audacious-effect-resample%{?_isa} = %{version}-%{release}
+Requires:	audacious-effect-silence-removal%{?_isa} = %{version}-%{release}
+Requires:	audacious-effect-sox-resampler%{?_isa} = %{version}-%{release}
+Requires:	audacious-effect-speed-pitch%{?_isa} = %{version}-%{release}
+Requires:	audacious-effect-stereo%{?_isa} = %{version}-%{release}
+Requires:	audacious-effect-voice_removal%{?_isa} = %{version}-%{release}
+Requires:	audacious-general-aosd%{?_isa} = %{version}-%{release}
+Requires:	audacious-general-cd-menu-items%{?_isa} = %{version}-%{release}
+Requires:	audacious-general-lirc%{?_isa} = %{version}-%{release}
+Requires:	audacious-general-mpris2%{?_isa} = %{version}-%{release}
+Requires:	audacious-general-scrobbler%{?_isa} = %{version}-%{release}
+Requires:	audacious-general-song-change%{?_isa} = %{version}-%{release}
+Requires:	audacious-input-aac%{?_isa} = %{version}-%{release}
+Requires:	audacious-input-adplug%{?_isa} = %{version}-%{release}
+Requires:	audacious-input-amidi%{?_isa} = %{version}-%{release}
+Requires:	audacious-input-cdaudio-ng%{?_isa} = %{version}-%{release}
+Requires:	audacious-input-console%{?_isa} = %{version}-%{release}
+Requires:	audacious-input-ffaudio%{?_isa} = %{version}-%{release}
+Requires:	audacious-input-flacng%{?_isa} = %{version}-%{release}
+Requires:	audacious-input-madplug%{?_isa} = %{version}-%{release}
+Requires:	audacious-input-metronom%{?_isa} = %{version}-%{release}
+Requires:	audacious-input-modplug%{?_isa} = %{version}-%{release}
+Requires:	audacious-input-openmpt%{?_isa} = %{version}-%{release}
+Requires:	audacious-input-opus%{?_isa} = %{version}-%{release}
+Requires:	audacious-input-psf2%{?_isa} = %{version}-%{release}
+Requires:	audacious-input-sid%{?_isa} = %{version}-%{release}
+Requires:	audacious-input-sndfile%{?_isa} = %{version}-%{release}
+Requires:	audacious-input-tonegen%{?_isa} = %{version}-%{release}
+Requires:	audacious-input-vorbis%{?_isa} = %{version}-%{release}
+Requires:	audacious-input-vtx%{?_isa} = %{version}-%{release}
+Requires:	audacious-input-wavpack%{?_isa} = %{version}-%{release}
+Requires:	audacious-input-xsf%{?_isa} = %{version}-%{release}
+Requires:	audacious-output-alsa%{?_isa} = %{version}-%{release}
+Requires:	audacious-output-file%{?_isa} = %{version}-%{release}
+Requires:	audacious-output-jack%{?_isa} = %{version}-%{release}
+Requires:	audacious-output-pipewire%{?_isa} = %{version}-%{release}
+Requires:	audacious-output-pulseaudio%{?_isa} = %{version}-%{release}
+Requires:	audacious-output-sdlout%{?_isa} = %{version}-%{release}
+Requires:	audacious-transport-gio%{?_isa} = %{version}-%{release}
+Requires:	audacious-transport-mms%{?_isa} = %{version}-%{release}
+Requires:	audacious-transport-neon%{?_isa} = %{version}-%{release}
 Obsoletes:	audacious-general-alarm < 4.3
 Obsoletes:	bmp-extra-plugins < 1
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
@@ -201,7 +208,7 @@ Summary:	Audacious media player - ASX container plugin
 Summary(pl.UTF-8):	Wtyczka list ASX dla odtwarzacza multimedialnego Audacious
 License:	GPL v2+
 Group:		X11/Applications/Sound
-Requires:	audacious = %{audver}
+Requires:	audacious%{?_isa} = %{audver}
 
 %description -n audacious-container-asx
 This plugin adds support for playlists in ASX format.
@@ -214,7 +221,8 @@ Summary:	Audacious media player - cue container plugin
 Summary(pl.UTF-8):	Wtyczka list cue dla odtwarzacza multimedialnego Audacious
 License:	BSD
 Group:		X11/Applications/Sound
-Requires:	audacious = %{audver}
+Requires:	audacious%{?_isa} = %{audver}
+Requires:	libcue%{?_isa} >= 2.0
 Obsoletes:	audacious-input-cuesheet < 2.1
 Obsoletes:	audacious-input-cuesheet_ng < 2.3
 
@@ -230,7 +238,7 @@ Summary:	Audacious media player - M3U container plugin
 Summary(pl.UTF-8):	Wtyczka list M3U dla odtwarzacza multimedialnego Audacious
 License:	GPL v2+
 Group:		X11/Applications/Sound
-Requires:	audacious = %{audver}
+Requires:	audacious%{?_isa} = %{audver}
 
 %description -n audacious-container-m3u
 This plugin adds support for playlists in M3U format.
@@ -243,7 +251,7 @@ Summary:	Audacious media player - Audacious playlist format plugin
 Summary(pl.UTF-8):	Wtyczka playlist dla odtwarzacza multimedialnego Audacious
 License:	BSD
 Group:		X11/Applications/Sound
-Requires:	audacious = %{audver}
+Requires:	audacious%{?_isa} = %{audver}
 
 %description -n audacious-container-pl
 This plugin adds support for Audacious playlists format.
@@ -257,7 +265,7 @@ Summary:	Audacious media player - PLS container plugin
 Summary(pl.UTF-8):	Wtyczka list PLS dla odtwarzacza multimedialnego Audacious
 License:	GPL v2+
 Group:		X11/Applications/Sound
-Requires:	audacious = %{audver}
+Requires:	audacious%{?_isa} = %{audver}
 
 %description -n audacious-container-pls
 This plugin adds support for playlists in PLS format.
@@ -270,7 +278,7 @@ Summary:	Audacious media player - XSPF plugin
 Summary(pl.UTF-8):	Wtyczka XSPF odtwarzacza multimedialnego Audacious
 License:	GPL v2+
 Group:		X11/Applications/Sound
-Requires:	audacious = %{audver}
+Requires:	audacious%{?_isa} = %{audver}
 
 %description -n audacious-container-xspf
 This plugin adds support for playlists in XSPF format.
@@ -283,7 +291,7 @@ Summary:	Audacious media player - audiocompress plugin
 Summary(pl.UTF-8):	Wtyczka audiocompress odtwarzacza multimedialnego Audacious
 License:	BSD
 Group:		X11/Applications/Sound
-Requires:	audacious = %{audver}
+Requires:	audacious%{?_isa} = %{audver}
 
 %description -n audacious-effect-audiocompress
 Dynamic range compression plugin for Audacious media player.
@@ -297,7 +305,7 @@ Summary:	Audacious media player - Background music effect plugin
 Summary(pl.UTF-8):	Wtyczka Background music dla odtwarzacza multimedialnego Audacious
 License:	GPL v2+
 Group:		X11/Applications/Sound
-Requires:	audacious = %{audver}
+Requires:	audacious%{?_isa} = %{audver}
 
 %description -n audacious-effect-background-music
 Background music (equal loudness) Plugin for Audacious
@@ -311,7 +319,7 @@ Summary:	Audacious media player - Bitcrusher effect plugin
 Summary(pl.UTF-8):	Wtyczka bitcrusher dla odtwarzacza multimedialnego Audacious
 License:	GPL v2+
 Group:		X11/Applications/Sound
-Requires:	audacious = %{audver}
+Requires:	audacious%{?_isa} = %{audver}
 
 %description -n audacious-effect-bitcrusher
 Bitcrusher plugin for Audacious media player.
@@ -324,8 +332,8 @@ Summary:	Audacious media player - BS2B effect plugin
 Summary(pl.UTF-8):	Wtyczka efektu BS2B dla odtwarzacza multimedialnego Audacious
 License:	GPL v2+
 Group:		X11/Applications/Sound
-Requires:	audacious = %{audver}
-Requires:	libbs2b >= 3.0.0
+Requires:	audacious%{?_isa} = %{audver}
+Requires:	libbs2b%{?_isa} >= 3.0.0
 
 %description -n audacious-effect-bs2b
 BS2B (Bauer stereophonic-to-binaural DSP) effect plugin for Audacious
@@ -340,7 +348,7 @@ Summary:	Audacious media player - crossfade effect plugin
 Summary(pl.UTF-8):	Wtyczka efektu crossfade dla odtwarzacza multimedialnego Audacious
 License:	BSD
 Group:		X11/Applications/Sound
-Requires:	audacious = %{audver}
+Requires:	audacious%{?_isa} = %{audver}
 Obsoletes:	audacious-output-crossfade < 1.1
 Obsoletes:	bmp-output-crossfade < 1
 
@@ -355,7 +363,7 @@ Summary:	Audacious media player - crystalizer plugin
 Summary(pl.UTF-8):	Wtyczka crystalizer dla odtwarzacza multimedialnego Audacious
 License:	MIT
 Group:		X11/Applications/Sound
-Requires:	audacious = %{audver}
+Requires:	audacious%{?_isa} = %{audver}
 
 %description -n audacious-effect-crystalizer
 crystalizer plugin for Audacious media player.
@@ -368,7 +376,7 @@ Summary:	Audacious media player - echo effect plugin
 Summary(pl.UTF-8):	Wtyczka efektu echo dla odtwarzacza multimedialnego Audacious
 License:	unknown
 Group:		X11/Applications/Sound
-Requires:	audacious = %{audver}
+Requires:	audacious%{?_isa} = %{audver}
 
 %description -n audacious-effect-echo
 echo effect plugin for Audacious media player.
@@ -381,8 +389,8 @@ Summary:	Audacious media player - LADSPA host plugin
 Summary(pl.UTF-8):	Wtyczka hosta LADSPA dla odtwarzacza multimedialnego Audacious
 License:	BSD
 Group:		X11/Applications/Sound
-Requires:	audacious = %{audver}
-Requires:	audacious-libs-gtk >= %{audver}
+Requires:	audacious%{?_isa} = %{audver}
+Requires:	audacious-libs-gtk%{?_isa} >= %{audver}
 
 %description -n audacious-effect-ladspa
 LADSPA host plugin for Audacious media player. It allows to use LADSPA
@@ -398,7 +406,7 @@ Summary:	Audacious media player - mixer plugin
 Summary(pl.UTF-8):	Wtyczka mixer dla odtwarzacza multimedialnego Audacious
 License:	BSD
 Group:		X11/Applications/Sound
-Requires:	audacious = %{audver}
+Requires:	audacious%{?_isa} = %{audver}
 
 %description -n audacious-effect-mixer
 Channel mixer plugin for Audacious media player.
@@ -411,7 +419,7 @@ Summary:	Audacious media player - resample plugin
 Summary(pl.UTF-8):	Wtyczka resample dla odtwarzacza multimedialnego Audacious
 License:	BSD
 Group:		X11/Applications/Sound
-Requires:	audacious = %{audver}
+Requires:	audacious%{?_isa} = %{audver}
 
 %description -n audacious-effect-resample
 Sample rate converter plugin for Audacious media player.
@@ -425,7 +433,7 @@ Summary:	Audacious media player - silence-removal plugin
 Summary(pl.UTF-8):	Wtyczka usuwająca ciszę dla odtwarzacza multimedialnego Audacious.
 License:	BSD
 Group:		X11/Applications/Sound
-Requires:	audacious = %{audver}
+Requires:	audacious%{?_isa} = %{audver}
 
 %description -n audacious-effect-silence-removal
 Silence removal plugin for Audacious media player.
@@ -438,7 +446,7 @@ Summary:	Audacious media player - sox-resampler plugin
 Summary(pl.UTF-8):	Wtyczka sox-resampler dla odtwarzacza multimedialnego Audacious
 License:	BSD
 Group:		X11/Applications/Sound
-Requires:	audacious = %{audver}
+Requires:	audacious%{?_isa} = %{audver}
 
 %description -n audacious-effect-sox-resampler
 SoX based sample rate converter plugin for Audacious media player.
@@ -452,7 +460,7 @@ Summary:	Audacious media player - speed-pitch plugin
 Summary(pl.UTF-8):	Wtyczka speed-pitch dla odtwarzacza multimedialnego Audacious
 License:	BSD
 Group:		X11/Applications/Sound
-Requires:	audacious = %{audver}
+Requires:	audacious%{?_isa} = %{audver}
 Obsoletes:	audacious-effect-sndstretch < 3.3
 
 %description -n audacious-effect-speed-pitch
@@ -467,7 +475,7 @@ Summary:	Audacious media player - stereo plugin
 Summary(pl.UTF-8):	Wtyczka stereo dla odtwarzacza multimedialnego Audacious
 License:	unknown
 Group:		X11/Applications/Sound
-Requires:	audacious = %{audver}
+Requires:	audacious%{?_isa} = %{audver}
 
 %description -n audacious-effect-stereo
 Stereo plugin for Audacious media player.
@@ -480,7 +488,7 @@ Summary:	Audacious media player - voice_removal plugin
 Summary(pl.UTF-8):	Wtyczka voice_removal dla odtwarzacza multimedialnego Audacious
 License:	MIT
 Group:		X11/Applications/Sound
-Requires:	audacious = %{audver}
+Requires:	audacious%{?_isa} = %{audver}
 
 %description -n audacious-effect-voice_removal
 Voice removal plugin for Audacious media player.
@@ -493,8 +501,8 @@ Summary:	Audacious media player - albumart plugin
 Summary(pl.UTF-8):	Wtyczka albumart dla odtwarzacza multimedialnego Audacious
 License:	MIT
 Group:		X11/Applications/Sound
-Requires:	audacious = %{audver}
-Requires:	audacious-libs-gtk = %{audver}
+Requires:	audacious%{?_isa} = %{audver}
+Requires:	audacious-libs-gtk%{?_isa} = %{audver}
 
 %description -n audacious-general-albumart
 Album art plugin for Audacious media player.
@@ -508,8 +516,8 @@ Summary:	Audacious media player - albumart-qt plugin
 Summary(pl.UTF-8):	Wtyczka albumart-qt dla odtwarzacza multimedialnego Audacious
 License:	GPL v2+
 Group:		X11/Applications/Sound
-Requires:	audacious = %{audver}
-Requires:	audacious-libs-qt = %{audver}
+Requires:	audacious%{?_isa} = %{audver}
+Requires:	audacious-libs-qt%{?_isa} = %{audver}
 
 %description -n audacious-general-albumart-qt
 Album art plugin for Audacious media player - for QT interface.
@@ -523,7 +531,7 @@ Summary:	Audacious media player - ampache plugin
 Summary(pl.UTF-8):	Wtyczka ampache dla odtwarzacza multimedialnego Audacious
 License:	GPL v3
 Group:		X11/Applications/Sound
-Requires:	audacious = %{audver}
+Requires:	audacious%{?_isa} = %{audver}
 
 %description -n audacious-general-ampache
 Ampache Browser plugin for Audacious media player.
@@ -537,9 +545,9 @@ Summary:	Audacious media player - aosd plugin
 Summary(pl.UTF-8):	Wtyczka aosd dla odtwarzacza multimedialnego Audacious
 License:	GPL v2+
 Group:		X11/Applications/Sound
-Requires:	audacious = %{audver}
-Requires:	cairo >= 1.2.4
-Requires:	pango >= 1:1.14.7
+Requires:	audacious%{?_isa} = %{audver}
+Requires:	cairo%{?_isa} >= 1.2.4
+Requires:	pango%{?_isa} >= 1:1.14.7
 
 %description -n audacious-general-aosd
 OSD (On-Screen Display) plugin for Audacious media player.
@@ -553,8 +561,8 @@ Summary:	Audacious media player - filebrowser plugin
 Summary(pl.UTF-8):	Wtyczka filebrowser dla odtwarzacza multimedialnego Audacious
 License:	MIT
 Group:		X11/Applications/Sound
-Requires:	audacious = %{audver}
-Requires:	audacious-libs-gtk = %{audver}
+Requires:	audacious%{?_isa} = %{audver}
+Requires:	audacious-libs-gtk%{?_isa} = %{audver}
 
 %description -n audacious-general-filebrowser
 Filebrowser plugin for Audacious media player.
@@ -568,8 +576,8 @@ Summary:	Audacious media player - filebrowser-qt plugin
 Summary(pl.UTF-8):	Wtyczka filebrowser-qt dla odtwarzacza multimedialnego Audacious
 License:	GPL v2+
 Group:		X11/Applications/Sound
-Requires:	audacious = %{audver}
-Requires:	audacious-libs-qt = %{audver}
+Requires:	audacious%{?_isa} = %{audver}
+Requires:	audacious-libs-qt%{?_isa} = %{audver}
 
 %description -n audacious-general-filebrowser-qt
 Filebrowser plugin for Audacious media player - for QT interface.
@@ -583,7 +591,7 @@ Summary:	Audacious media player - cd-menu-items plugin
 Summary(pl.UTF-8):	Wtyczka cd-menu-items dla odtwarzacza multimedialnego Audacious
 License:	BSD
 Group:		X11/Applications/Sound
-Requires:	audacious = %{audver}
+Requires:	audacious%{?_isa} = %{audver}
 
 %description -n audacious-general-cd-menu-items
 CD menu items plugin for Audacious media player.
@@ -597,7 +605,7 @@ Summary:	Audacious media player - delete-files plugin
 Summary(pl.UTF-8):	Wtyczka delete-files dla odtwarzacza multimedialnego Audacious
 License:	BSD
 Group:		X11/Applications/Sound
-Requires:	audacious = %{audver}
+Requires:	audacious%{?_isa} = %{audver}
 
 %description -n audacious-general-delete-files
 A plugin allowing deleting files for for Audacious media player.
@@ -611,9 +619,9 @@ Summary:	Audacious media player - gtkui plugin
 Summary(pl.UTF-8):	Wtyczka gtkui dla odtwarzacza multimedialnego Audacious
 License:	BSD
 Group:		X11/Applications/Sound
-Requires:	audacious = %{audver}
-Requires:	audacious-libs-gtk = %{audver}
-Suggests:	audacious-plugins-gtk = %{audver}
+Requires:	audacious%{?_isa} = %{audver}
+Requires:	audacious-libs-gtk%{?_isa} = %{audver}
+Suggests:	audacious-plugins-gtk%{?_isa} = %{audver}
 
 %description -n audacious-general-gtkui
 GTK+ UI plugin for Audacious media player.
@@ -627,8 +635,8 @@ Summary:	Audacious media player - qtui plugins
 Summary(pl.UTF-8):	Wtyczki Qtui dla odtwarzacza multimedialnego Audacious
 License:	BSD
 Group:		X11/Applications/Sound
-Requires:	audacious = %{audver}
-Requires:	audacious-libs-qt >= %{audver}
+Requires:	audacious%{?_isa} = %{audver}
+Requires:	audacious-libs-qt%{?_isa} >= %{audver}
 Suggests:	audacious-plugins-qt = %{audver}
 Obsoletes:	audacious-qt < 4.0
 
@@ -644,9 +652,9 @@ Summary:	Audacious media player - hotkey plugin
 Summary(pl.UTF-8):	Wtyczka hotkey dla odtwarzacza multimedialnego Audacious
 License:	GPL v2+
 Group:		X11/Applications/Sound
-Requires:	audacious = %{audver}
-Requires:	audacious-libs-gtk = %{audver}
-Requires:	gtk+3 >= 3.0.0
+Requires:	audacious%{?_isa} = %{audver}
+Requires:	audacious-libs-gtk%{?_isa} = %{audver}
+Requires:	gtk+3%{?_isa} >= 3.24
 Obsoletes:	bmp-general-xf86audio < 1
 
 %description -n audacious-general-hotkey
@@ -663,7 +671,7 @@ Summary:	Audacious media player - lirc plugin
 Summary(pl.UTF-8):	Wtyczka lirc dla odtwarzacza multimedialnego Audacious
 License:	GPL v2+
 Group:		X11/Applications/Sound
-Requires:	audacious = %{audver}
+Requires:	audacious%{?_isa} = %{audver}
 Obsoletes:	bmp-general-lirc < 1
 
 %description -n audacious-general-lirc
@@ -677,8 +685,9 @@ Summary:	Audacious media player - lyrics-gtk plugin
 Summary(pl.UTF-8):	Wtyczka lyrics-gtk dla odtwarzacza multimedialnego Audacious
 License:	MIT
 Group:		X11/Applications/Sound
-Requires:	audacious = %{audver}
-Requires:	audacious-libs-gtk = %{audver}
+Requires:	audacious%{?_isa} = %{audver}
+Requires:	audacious-libs-gtk%{?_isa} = %{audver}
+Requires:	json-glib%{?_isa} >= 1.0
 Obsoletes:	audacious-general-lyricwiki < 4.1
 
 %description -n audacious-general-lyrics-gtk
@@ -693,8 +702,8 @@ Summary:	Audacious media player - lyrics-qt plugin
 Summary(pl.UTF-8):	Wtyczka lyrics-qt dla odtwarzacza multimedialnego Audacious
 License:	MIT
 Group:		X11/Applications/Sound
-Requires:	audacious = %{audver}
-Requires:	audacious-libs-qt = %{audver}
+Requires:	audacious%{?_isa} = %{audver}
+Requires:	audacious-libs-qt%{?_isa} = %{audver}
 Obsoletes:	audacious-general-lyricwiki < 4.1
 Obsoletes:	audacious-general-lyricwiki-qt < 4.4
 
@@ -710,8 +719,8 @@ Summary:	Audacious media player - mpris2 plugin
 Summary(pl.UTF-8):	Wtyczka mpris2 dla odtwarzacza multimedialnego Audacious
 License:	BSD
 Group:		X11/Applications/Sound
-Requires:	audacious = %{audver}
-Requires:	glib2 >= 1:2.30
+Requires:	audacious%{?_isa} = %{audver}
+Requires:	glib2%{?_isa} >= 1:2.30
 
 %description -n audacious-general-mpris2
 MPRIS 2 server plugin for Audacious media player.
@@ -724,10 +733,11 @@ Summary:	Audacious media player - notify plugin
 Summary(pl.UTF-8):	Wtyczka notify dla odtwarzacza multimedialnego Audacious
 License:	GPL v3+
 Group:		X11/Applications/Sound
-Requires:	audacious = %{audver}
-Requires:	audacious-libs-gtk = %{audver}
-Requires:	audacious-libs-qt >= %{audver}
-Requires:	libnotify >= 0.7
+Requires:	audacious%{?_isa} = %{audver}
+Requires:	audacious-libs-gtk%{?_isa} = %{audver}
+Requires:	audacious-libs-qt%{?_isa} >= %{audver}
+Requires:	gdk-pixbuf2%{?_isa} >= 2.26
+Requires:	libnotify%{?_isa} >= 0.7
 
 %description -n audacious-general-notify
 Desktop notifications plugin for Audacious media player.
@@ -741,8 +751,8 @@ Summary:	Audacious media player - playback history plugin
 Summary(pl.UTF-8):	Wtyczka playback history dla odtwarzacza multimedialnego Audacious
 License:	GPL v3+
 Group:		X11/Applications/Sound
-Requires:	audacious = %{audver}
-Requires:	audacious-libs-gtk >= %{audver}
+Requires:	audacious%{?_isa} = %{audver}
+Requires:	audacious-libs-gtk%{?_isa} >= %{audver}
 
 %description -n audacious-general-playback-history
 This plugin tracks and provides access to playback history.
@@ -755,8 +765,8 @@ Summary:	Audacious media player - playback history qt plugin
 Summary(pl.UTF-8):	Wtyczka playback history qt dla odtwarzacza multimedialnego Audacious
 License:	GPL v3+
 Group:		X11/Applications/Sound
-Requires:	audacious = %{audver}
-Requires:	audacious-libs-qt >= %{audver}
+Requires:	audacious%{?_isa} = %{audver}
+Requires:	audacious-libs-qt%{?_isa} >= %{audver}
 
 %description -n audacious-general-playback-history-qt
 This plugin tracks and provides access to playback history.
@@ -769,8 +779,8 @@ Summary:	Audacious media player - playlist-manager plugin
 Summary(pl.UTF-8):	Wtyczka playlist-manager dla odtwarzacza multimedialnego Audacious
 License:	GPL v3+
 Group:		X11/Applications/Sound
-Requires:	audacious = %{audver}
-Requires:	audacious-libs-gtk = %{audver}
+Requires:	audacious%{?_isa} = %{audver}
+Requires:	audacious-libs-gtk%{?_isa} = %{audver}
 
 %description -n audacious-general-playlist-manager
 Playlist Manager Plugin for Audacious media player.
@@ -783,8 +793,8 @@ Summary:	Audacious media player - playlist-manager-qt plugin
 Summary(pl.UTF-8):	Wtyczka playlist-manager-qt dla odtwarzacza multimedialnego Audacious
 License:	GPL v3+
 Group:		X11/Applications/Sound
-Requires:	audacious = %{audver}
-Requires:	audacious-libs-qt = %{audver}
+Requires:	audacious%{?_isa} = %{audver}
+Requires:	audacious-libs-qt%{?_isa} = %{audver}
 
 %description -n audacious-general-playlist-manager-qt
 Playlist Manager Plugin for Audacious media player. For QT interface.
@@ -793,14 +803,13 @@ Playlist Manager Plugin for Audacious media player. For QT interface.
 Wtyczka zarządzania playlistą odtwarzac zamultimedialnego Audacious.
 Dla interfejsu QT.
 
-
 %package -n audacious-general-qthotkey
 Summary:	Audacious media player - qthotkey plugin
 Summary(pl.UTF-8):	Wtyczka qthotkey dla odtwarzacza multimedialnego Audacious
 License:	GPL v2+
 Group:		X11/Applications/Sound
-Requires:	audacious = %{audver}
-Requires:	audacious-libs-qt = %{audver}
+Requires:	audacious%{?_isa} = %{audver}
+Requires:	audacious-libs-qt%{?_isa} = %{audver}
 
 %description -n audacious-general-qthotkey
 Global Hotkey plugin for Audacious media player. It allows to control
@@ -815,10 +824,10 @@ klawiszy lub klawiszy multimedialnych. Dla interfejsu QT.
 %package -n audacious-general-scrobbler
 Summary:	Audacious media player - scrobbler plugin
 Summary(pl.UTF-8):	Wtyczka scrobbler dla odtwarzacza multimedialnego Audacious
-License:	unknown
+License:	GPL v3
 Group:		X11/Applications/Sound
-Requires:	audacious = %{audver}
-Requires:	curl-libs >= 7.9.7
+Requires:	audacious%{?_isa} = %{audver}
+Requires:	curl-libs%{?_isa} >= 7.9.7
 Obsoletes:	audacious-general-audioscrobbler < 1.4
 Obsoletes:	bmp-general-audioscrobbler < 1
 Obsoletes:	bmp-general-scrobbler < 1
@@ -834,8 +843,8 @@ Summary:	Audacious media player - search tool plugin
 Summary(pl.UTF-8):	Wtyczka wyszukiwania dla odtwarzacza multimedialnego Audacious
 License:	BSD
 Group:		X11/Applications/Sound
-Requires:	audacious = %{audver}
-Requires:	audacious-libs-gtk = %{audver}
+Requires:	audacious%{?_isa} = %{audver}
+Requires:	audacious-libs-gtk%{?_isa} = %{audver}
 
 %description -n audacious-general-search-tool
 Song search tool plugin for Audacious media player.
@@ -848,8 +857,8 @@ Summary:	Audacious media player - search tool plugin (QT version)
 Summary(pl.UTF-8):	Wtyczka wyszukiwania dla odtwarzacza multimedialnego Audacious (wersja dla QT)
 License:	BSD
 Group:		X11/Applications/Sound
-Requires:	audacious = %{audver}
-Requires:	audacious-libs-qt = %{audver}
+Requires:	audacious%{?_isa} = %{audver}
+Requires:	audacious-libs-qt%{?_isa} = %{audver}
 
 %description -n audacious-general-search-tool-qt
 Song search tool plugin for Audacious media player. (QT version)
@@ -863,9 +872,9 @@ Summary:	Audacious media player - skins plugin
 Summary(pl.UTF-8):	Wtyczka skins dla odtwarzacza multimedialnego Audacious
 License:	GPL v3
 Group:		X11/Applications/Sound
-Requires:	audacious = %{audver}
+Requires:	audacious%{?_isa} = %{audver}
 Requires:	audacious-general-skins-data
-Requires:	audacious-libs-gtk = %{audver}
+Requires:	audacious-libs-gtk%{?_isa} = %{audver}
 
 %description -n audacious-general-skins
 Skins plugin for Audacious media player.
@@ -892,9 +901,9 @@ Summary:	Audacious media player - skins plugin for QT interface
 Summary(pl.UTF-8):	Wtyczka obsługi skórek dla odtwarzacza multimedialnego Audacious. Interfejs QT.
 License:	GPL v3
 Group:		X11/Applications/Sound
-Requires:	audacious = %{audver}
+Requires:	audacious%{?_isa} = %{audver}
 Requires:	audacious-general-skins-data = %{audver}
-Requires:	audacious-libs-qt = %{audver}
+Requires:	audacious-libs-qt%{?_isa} = %{audver}
 
 %description -n audacious-general-skins-qt
 Skins plugin for Audacious media player. For QT interface.
@@ -908,7 +917,7 @@ Summary:	Audacious media player - song change plugin
 Summary(pl.UTF-8):	Wtyczka zmiany utworu dla odtwarzacza multimedialnego Audacious
 License:	GPL v3
 Group:		X11/Applications/Sound
-Requires:	audacious = %{audver}
+Requires:	audacious%{?_isa} = %{audver}
 
 %description -n audacious-general-song-change
 Song change plugin for Audacious media player.
@@ -921,8 +930,8 @@ Summary:	Audacious media player - song info plugin
 Summary(pl.UTF-8):	Wtyczka informacji o utworze dla odtwarzacza multimedialnego Audacious
 License:	GPL v3
 Group:		X11/Applications/Sound
-Requires:	audacious = %{audver}
-Requires:	audacious-libs-qt = %{audver}
+Requires:	audacious%{?_isa} = %{audver}
+Requires:	audacious-libs-qt%{?_isa} = %{audver}
 
 %description -n audacious-general-song-info-qt
 Song info plugin for Audacious media player.
@@ -935,8 +944,8 @@ Summary:	Audacious media player - status icon plugin
 Summary(pl.UTF-8):	Wtyczka ikonki statusu dla odtwarzacza multimedialnego Audacious
 License:	GPL v2+
 Group:		X11/Applications/Sound
-Requires:	audacious = %{audver}
-Requires:	audacious-libs-gtk = %{audver}
+Requires:	audacious%{?_isa} = %{audver}
+Requires:	audacious-libs-gtk%{?_isa} = %{audver}
 Obsoletes:	bmp-status-docklet < 1
 
 %description -n audacious-general-statusicon
@@ -950,8 +959,8 @@ Summary:	Audacious media player - status icon plugin
 Summary(pl.UTF-8):	Wtyczka ikonki statusu dla odtwarzacza multimedialnego Audacious
 License:	GPL v2+
 Group:		X11/Applications/Sound
-Requires:	audacious = %{audver}
-Requires:	audacious-libs-qt = %{audver}
+Requires:	audacious%{?_isa} = %{audver}
+Requires:	audacious-libs-qt%{?_isa} = %{audver}
 
 %description -n audacious-general-statusicon-qt
 Status icon plugin for Audacious media player. For QT interface.
@@ -960,13 +969,27 @@ Status icon plugin for Audacious media player. For QT interface.
 Wtyczka ikonki statusu dla odtwarzacza multimedialnego Audacious. Dla
 interfejsu QT.
 
+%package -n audacious-general-streamtuner
+Summary:	Audacious media player - stream tuner plugin
+Summary(pl.UTF-8):	Wtyczka tunera strumieni dla odtwarzacza multimedialnego Audacious
+License:	MIT
+Group:		X11/Applications/Sound
+Requires:	audacious%{?_isa} = %{audver}
+Obsoletes:	bmp-status-docklet < 1
+
+%description -n audacious-general-streamtuner
+Stream tuner plugin for Audacious media player.
+
+%description -n audacious-general-streamtuner -l pl.UTF-8
+Wtyczka tunera strumieni dla odtwarzacza multimedialnego Audacious.
+
 %package -n audacious-input-aac
 Summary:	Audacious media player - AAC input plugin
 Summary(pl.UTF-8):	Wtyczka do odtwarzania plików AAC dla odtwarzacza multimedialnego Audacious
 License:	GPL v2+
 Group:		X11/Applications/Sound
-Requires:	audacious = %{audver}
-Requires:	faad2 >= 2
+Requires:	audacious%{?_isa} = %{audver}
+Requires:	faad2%{?_isa} >= 2
 
 %description -n audacious-input-aac
 AAC input plugin for Audacious media player.
@@ -980,8 +1003,8 @@ Summary:	Audacious media player - Adplug input plugin
 Summary(pl.UTF-8):	Wtyczka do odtwarzania plików Adplug dla odtwarzacza multimedialnego Audacious
 License:	LGPL v2.1+
 Group:		X11/Applications/Sound
-Requires:	audacious = %{audver}
-Requires:	libbinio >= 1.4
+Requires:	audacious%{?_isa} = %{audver}
+Requires:	libbinio%{?_isa} >= 1.4
 
 %description -n audacious-input-adplug
 Adplug input plugin for Audacious media player.
@@ -995,9 +1018,9 @@ Summary:	Audacious media player - midi input plugin
 Summary(pl.UTF-8):	Wtyczka do odtwarzania plików midi dla odtwarzacza multimedialnego Audacious
 License:	GPL v2+
 Group:		X11/Applications/Sound
-Requires:	alsa-lib >= 1.0
-Requires:	audacious = %{audver}
-Requires:	fluidsynth >= 2.0.0
+Requires:	alsa-lib%{?_isa} >= 1.0
+Requires:	audacious%{?_isa} = %{audver}
+Requires:	fluidsynth%{?_isa} >= 2.0.0
 
 %description -n audacious-input-amidi
 ALSA midi input plugin for Audacious media player.
@@ -1011,10 +1034,10 @@ Summary:	Audacious media player - cdaudio-ng input plugin
 Summary(pl.UTF-8):	Wtyczka wejściowa cdaudio-ng dla odtwarzacza multimedialnego Audacious
 License:	GPL v3
 Group:		X11/Applications/Sound
-Requires:	audacious = %{audver}
-Requires:	libcddb >= 1.2.1
-Requires:	libcdio >= 0.70
-Requires:	libcdio-paranoia >= 0.70
+Requires:	audacious%{?_isa} = %{audver}
+Requires:	libcddb%{?_isa} >= 1.2.1
+Requires:	libcdio%{?_isa} >= 0.90
+Requires:	libcdio-paranoia%{?_isa} >= 0.90
 Obsoletes:	audacious-input-cdaudio < 1.4
 Obsoletes:	beep-media-player-input-cdaudio < 1
 Obsoletes:	bmp-input-cdaudio < 1
@@ -1031,7 +1054,7 @@ Summary:	Audacious media player - console input plugin
 Summary(pl.UTF-8):	Wtyczka do odtwarzania plików konsolowych odtwarzacza multimedialnego Audacious
 License:	LGPL v2.1+
 Group:		X11/Applications/Sound
-Requires:	audacious = %{audver}
+Requires:	audacious%{?_isa} = %{audver}
 
 %description -n audacious-input-console
 Console Video Game Music (from 1980s, early 1990s) input plugin for
@@ -1049,7 +1072,8 @@ Summary:	Audacious media player - ffaudio input plugin
 Summary(pl.UTF-8):	Wtyczka wejściowa ffaudio dla odtwarzacza multimedialnego Audacious
 License:	BSD
 Group:		X11/Applications/Sound
-Requires:	audacious = %{audver}
+Requires:	audacious%{?_isa} = %{audver}
+Requires:	ffmpeg-libs%{?_isa} >= 4.2
 Obsoletes:	audacious-input-mpc < 1.4
 Obsoletes:	audacious-input-mplayer < 1.4
 Obsoletes:	audacious-input-musepack < 2.3
@@ -1068,8 +1092,8 @@ Summary:	Audacious media player - FLAC input plugin
 Summary(pl.UTF-8):	Wtyczka do odtwarzania plików FLAC dla odtwarzacza multimedialnego Audacious
 License:	GPL v2+
 Group:		X11/Applications/Sound
-Requires:	audacious = %{audver}
-Requires:	flac >= 1.2.1
+Requires:	audacious%{?_isa} = %{audver}
+Requires:	flac%{?_isa} >= 1.2.1
 Obsoletes:	audacious-input-flac < 1.4
 
 %description -n audacious-input-flacng
@@ -1084,7 +1108,7 @@ Summary:	Audacious media player - metronom input plugin
 Summary(pl.UTF-8):	Wtyczka wejściowa metronom dla odtwarzacza multimedialnego Audacious
 License:	GPL v2+
 Group:		X11/Applications/Sound
-Requires:	audacious = %{audver}
+Requires:	audacious%{?_isa} = %{audver}
 
 %description -n audacious-input-metronom
 Metronom (tact generator) input plugin for Audacious media player.
@@ -1097,8 +1121,8 @@ Summary:	Audacious media player - madplug input plugin
 Summary(pl.UTF-8):	Wtyczka wejściowa madplug dla odtwarzacza multimedialnego Audacious
 License:	MIT
 Group:		X11/Applications/Sound
-Requires:	audacious = %{audver}
-Requires:	libmpg123 >= 1.12
+Requires:	audacious%{?_isa} = %{audver}
+Requires:	libmpg123%{?_isa} >= 1.12
 Obsoletes:	audacious-input-mpg123 < 1.3
 Obsoletes:	beep-media-player-input-mpg123 < 1
 Obsoletes:	bmp-input-mpg123 < 1
@@ -1114,7 +1138,7 @@ Summary:	Audacious media player - modplug input plugin
 Summary(pl.UTF-8):	Wtyczka wejściowa modplug dla odtwarzacza multimedialnego Audacious
 License:	Public Domain
 Group:		X11/Applications/Sound
-Requires:	audacious = %{audver}
+Requires:	audacious%{?_isa} = %{audver}
 Obsoletes:	audacious-input-mikmod < 0.1.2
 
 %description -n audacious-input-modplug
@@ -1128,7 +1152,8 @@ Summary:	Audacious media player - openmpt input plugin
 Summary(pl.UTF-8):	Wtyczka wejściowa openmpt dla odtwarzacza multimedialnego Audacious
 License:	Public Domain
 Group:		X11/Applications/Sound
-Requires:	audacious = %{audver}
+Requires:	audacious%{?_isa} = %{audver}
+Requires:	libopenmpt%{?_isa} >= 0.3
 
 %description -n audacious-input-openmpt
 openmpt input plugin for Audacious media player.
@@ -1141,7 +1166,8 @@ Summary:	Audacious media player - opus input plugin
 Summary(pl.UTF-8):	Wtyczka wejściowa opus dla odtwarzacza multimedialnego Audacious
 License:	Public Domain
 Group:		X11/Applications/Sound
-Requires:	audacious = %{audver}
+Requires:	audacious%{?_isa} = %{audver}
+Requires:	opusfile%{?_isa} >= 0.4
 
 %description -n audacious-input-opus
 opus input plugin for Audacious media player.
@@ -1154,7 +1180,7 @@ Summary:	Audacious media player - psf2 input plugin
 Summary(pl.UTF-8):	Wtyczka wejściowa psf2 dla odtwarzacza multimedialnego Audacious
 License:	BSD
 Group:		X11/Applications/Sound
-Requires:	audacious = %{audver}
+Requires:	audacious%{?_isa} = %{audver}
 Provides:	audacious-input-sexypsf
 Obsoletes:	audacious-input-sexypsf < 2.1
 
@@ -1169,8 +1195,8 @@ Summary:	Audacious media player - SID input plugin
 Summary(pl.UTF-8):	Wtyczka wejściowa SID dla odtwarzacza multimedialnego Audacious
 License:	GPL v2+
 Group:		X11/Applications/Sound
-Requires:	audacious = %{audver}
-Requires:	libsidplayfp >= 2.0.1
+Requires:	audacious%{?_isa} = %{audver}
+Requires:	libsidplayfp%{?_isa} >= 2.1
 
 %description -n audacious-input-sid
 SID input plugin for Audacious media player.
@@ -1183,8 +1209,8 @@ Summary:	Audacious media player - sndfile input plugin that uses libsndfile to r
 Summary(pl.UTF-8):	Wtyczka wejściowa sndfile dla odtwarzacza multimedialnego Audacious
 License:	GPL v2+
 Group:		X11/Applications/Sound
-Requires:	audacious = %{audver}
-Requires:	libsndfile >= 0.19
+Requires:	audacious%{?_isa} = %{audver}
+Requires:	libsndfile%{?_isa} >= 0.19
 Obsoletes:	audacious-input-wav < 1.5
 Obsoletes:	beep-media-player-input-wav < 1
 Obsoletes:	bmp-input-wav < 1
@@ -1207,7 +1233,7 @@ Summary:	Audacious media player - tonegen input plugin
 Summary(pl.UTF-8):	Wtyczka wejściowa tonegen dla odtwarzacza multimedialnego Audacious
 License:	GPL v2+
 Group:		X11/Applications/Sound
-Requires:	audacious = %{audver}
+Requires:	audacious%{?_isa} = %{audver}
 
 %description -n audacious-input-tonegen
 Input plugin to generate sound of given frequency for Audacious media
@@ -1222,9 +1248,9 @@ Summary:	Audacious media player - Vorbis input plugin
 Summary(pl.UTF-8):	Wtyczka wejściowa Vorbis dla odtwarzacza multimedialnego Audacious
 License:	GPL v2+
 Group:		X11/Applications/Sound
-Requires:	audacious = %{audver}
-Requires:	libogg >= 2:1.0
-Requires:	libvorbis >= 1:1.0
+Requires:	audacious%{?_isa} = %{audver}
+Requires:	libogg%{?_isa} >= 2:1.0
+Requires:	libvorbis%{?_isa} >= 1:1.0
 Obsoletes:	beep-media-player-input-vorbis < 1
 Obsoletes:	bmp-input-vorbis < 1
 
@@ -1239,8 +1265,8 @@ Summary:	Audacious media player - vtx input plugin
 Summary(pl.UTF-8):	Wtyczka wejściowa vtx dla odtwarzacza multimedialnego Audacious
 License:	GPL v2+
 Group:		X11/Applications/Sound
-Requires:	audacious = %{audver}
-Requires:	audacious-libs-gtk = %{audver}
+Requires:	audacious%{?_isa} = %{audver}
+Requires:	audacious-libs-gtk%{?_isa} = %{audver}
 
 %description -n audacious-input-vtx
 vtx input plugin for Audacious media player.
@@ -1252,8 +1278,8 @@ Wtyczka wejściowa vtx dla odtwarzacza multimedialnego Audacious.
 Summary:	Audacious media player - WavPack input plugin
 Summary(pl.UTF-8):	Wtyczka wejściowa WavPack dla odtwarzacza multimedialnego Audacious
 Group:		X11/Applications/Sound
-Requires:	audacious = %{audver}
-Requires:	wavpack-libs >= 4.31
+Requires:	audacious%{?_isa} = %{audver}
+Requires:	wavpack-libs%{?_isa} >= 4.31
 
 %description -n audacious-input-wavpack
 WavPack input plugin for Audacious media player.
@@ -1267,7 +1293,7 @@ Summary:	Audacious media player - xsf input plugin
 Summary(pl.UTF-8):	Wtyczka do odtwarzania plików xsf dla odtwarzacza multimedialnego Audacious
 License:	BSD
 Group:		X11/Applications/Sound
-Requires:	audacious = %{audver}
+Requires:	audacious%{?_isa} = %{audver}
 
 %description -n audacious-input-xsf
 xsf input plugin for Audacious media player.
@@ -1281,8 +1307,8 @@ Summary:	Audacious media player - ALSA output plugin
 Summary(pl.UTF-8):	Wtyczka wyjściowa ALSA dla odtwarzacza multimedialnego Audacious
 License:	BSD
 Group:		X11/Applications/Sound
-Requires:	alsa-lib >= 1.0.16
-Requires:	audacious = %{audver}
+Requires:	alsa-lib%{?_isa} >= 1.0.16
+Requires:	audacious%{?_isa} = %{audver}
 Provides:	audacious-output-plugin
 Obsoletes:	audacious-output-ALSA < 0.1.1-1
 Obsoletes:	audacious-output-oss < 3.3
@@ -1302,8 +1328,8 @@ Summary:	Audacious media player - file-writer output plugin
 Summary(pl.UTF-8):	Wtyczka wyjściowa zapisu do pliku dla odtwarzacza multimedialnego Audacious
 License:	GPL v2+
 Group:		X11/Applications/Sound
-Requires:	audacious = %{audver}
-Requires:	flac >= 1.1.3
+Requires:	audacious%{?_isa} = %{audver}
+Requires:	flac%{?_isa} >= 1.1.3
 Provides:	audacious-output-plugin
 Obsoletes:	bmp-output-oggre < 1
 
@@ -1319,11 +1345,11 @@ Summary:	Audacious media player - JACK output plugin
 Summary(pl.UTF-8):	Wtyczka wyjściowa JACK dla odtwarzacza multimedialnego Audacious
 License:	LGPL v2.1+
 Group:		X11/Applications/Sound
-Requires:	audacious = %{audver}
+Requires:	audacious%{?_isa} = %{audver}
 %if %{with jack1}
-Requires:	jack-audio-connection-kit-libs >= 0.120.1
+Requires:	jack-audio-connection-kit-libs%{?_isa} >= 0.120.1
 %else
-Requires:	jack-audio-connection-kit-libs >= 1.9.7
+Requires:	jack-audio-connection-kit-libs%{?_isa} >= 1.9.7
 %endif
 Provides:	audacious-output-plugin
 
@@ -1338,7 +1364,7 @@ Summary:	Audacious media player - oss4 output plugin
 Summary(pl.UTF-8):	Wtyczka wyjściowa oss4 dla odtwarzacza multimedialnego Audacious
 License:	BSD
 Group:		X11/Applications/Sound
-Requires:	audacious = %{audver}
+Requires:	audacious%{?_isa} = %{audver}
 Provides:	audacious-output-plugin
 
 %description -n audacious-output-oss4
@@ -1352,7 +1378,8 @@ Summary:	Audacious media player - pipewire output plugin
 Summary(pl.UTF-8):	Wtyczka wyjściowa pipewire dla odtwarzacza multimedialnego Audacious
 License:	Public Domain
 Group:		X11/Applications/Sound
-Requires:	audacious = %{audver}
+Requires:	audacious%{?_isa} = %{audver}
+Requires:	pipewire-libs%{?_isa} >= 0.3.33
 Provides:	audacious-output-plugin
 
 %description -n audacious-output-pipewire
@@ -1366,8 +1393,8 @@ Summary:	Audacious media player - PulseAudio output plugin
 Summary(pl.UTF-8):	Wtyczka wyjściowa PulseAudio dla odtwarzacza multimedialnego Audacious
 License:	GPL v2+
 Group:		X11/Applications/Sound
-Requires:	audacious = %{audver}
-Requires:	pulseaudio-libs >= 0.9.9
+Requires:	audacious%{?_isa} = %{audver}
+Requires:	pulseaudio-libs%{?_isa} >= 0.9.11
 Provides:	audacious-output-plugin
 Provides:	audacious-output-pulse_audio
 Obsoletes:	audacious-output-arts < 2.1
@@ -1389,7 +1416,7 @@ Summary:	Audacious media player - qtaudio output plugin
 Summary(pl.UTF-8):	Wtyczka wyjściowa qtaudio dla odtwarzacza multimedialnego Audacious
 License:	BSD
 Group:		X11/Applications/Sound
-Requires:	audacious = %{audver}
+Requires:	audacious%{?_isa} = %{audver}
 Provides:	audacious-output-plugin
 
 %description -n audacious-output-qtaudio
@@ -1404,8 +1431,8 @@ Summary:	Audacious media player - sdlout output plugin
 Summary(pl.UTF-8):	Wtyczka wyjściowa sdlout dla odtwarzacza multimedialnego Audacious
 License:	BSD
 Group:		X11/Applications/Sound
-Requires:	SDL2 >= 2.0
-Requires:	audacious = %{audver}
+Requires:	SDL3%{?_isa} >= 3.2.0
+Requires:	audacious%{?_isa} = %{audver}
 Provides:	audacious-output-plugin
 
 %description -n audacious-output-sdlout
@@ -1463,6 +1490,7 @@ Requires:	audacious-general-search-tool-qt = %{version}-%{release}
 Requires:	audacious-general-skins-qt = %{version}-%{release}
 Requires:	audacious-general-song-info-qt = %{version}-%{release}
 Requires:	audacious-general-statusicon-qt = %{version}-%{release}
+Requires:	audacious-general-streamtuner = %{version}-%{release}
 Requires:	audacious-output-qtaudio = %{version}-%{release}
 Requires:	audacious-plugins = %{version}-%{release}
 Requires:	audacious-visualization-blur-scope-qt = %{version}-%{release}
@@ -1483,8 +1511,8 @@ Summary:	Audacious media player - gio transport plugin
 Summary(pl.UTF-8):	Wtyczka transportu gio dla odtwarzacza multimedialnego Audacious
 License:	BSD
 Group:		X11/Applications/Sound
-Requires:	audacious = %{audver}
-Requires:	glib2 >= 1:2.22
+Requires:	audacious%{?_isa} = %{audver}
+Requires:	glib2%{?_isa} >= 1:2.22
 Provides:	audacious-transport-stdio
 Obsoletes:	audacious-transport-smb < 3.3
 Obsoletes:	audacious-transport-stdio < 2.1
@@ -1500,8 +1528,8 @@ Summary:	Audacious media player - MMS transport plugin
 Summary(pl.UTF-8):	Wtyczka transportu MMS dla odtwarzacza multimedialnego Audacious
 License:	BSD
 Group:		X11/Applications/Sound
-Requires:	audacious = %{audver}
-Requires:	libmms >= 0.3
+Requires:	audacious%{?_isa} = %{audver}
+Requires:	libmms%{?_isa} >= 0.3
 
 %description -n audacious-transport-mms
 This Audacious plugin adds support for mms:// streams.
@@ -1514,8 +1542,8 @@ Summary:	Audacious media player - neon transport plugin
 Summary(pl.UTF-8):	Wtyczka transportu neon dla odtwarzacza multimedialnego Audacious
 License:	GPL v2+
 Group:		X11/Applications/Sound
-Requires:	audacious = %{audver}
-Requires:	neon >= 0.27
+Requires:	audacious%{?_isa} = %{audver}
+Requires:	neon%{?_isa} >= 0.27
 
 %description -n audacious-transport-neon
 Neon HTTP/HTTPS transport plugin for Audacious media player.
@@ -1529,7 +1557,7 @@ Summary:	Audacious media player - Blur scope visualization plugin
 Summary(pl.UTF-8):	Wtyczka wizualizacji Blur scope dla odtwarzacza multimedialnego Audacious
 License:	GPL v2+
 Group:		X11/Applications/Sound
-Requires:	audacious = %{audver}
+Requires:	audacious%{?_isa} = %{audver}
 Obsoletes:	bmp-visualization-blursk < 1
 
 %description -n audacious-visualization-blur-scope
@@ -1544,7 +1572,7 @@ Summary:	Audacious media player - Blur scope visualization plugin for QT interfa
 Summary(pl.UTF-8):	Wtyczka wizualizacji Blur scope dla odtwarzacza multimedialnego Audacious dla interfejsu QT
 License:	GPL v2+
 Group:		X11/Applications/Sound
-Requires:	audacious = %{audver}
+Requires:	audacious%{?_isa} = %{audver}
 Obsoletes:	bmp-visualization-blursk < 1
 
 %description -n audacious-visualization-blur-scope-qt
@@ -1560,7 +1588,7 @@ Summary:	Audacious media player - cairo-spectrum visualization plugin
 Summary(pl.UTF-8):	Wtyczka wizualizacji cairo-spectrum odtwarzacza multimedialnego Audacious
 License:	MIT
 Group:		X11/Applications/Sound
-Requires:	audacious = %{audver}
+Requires:	audacious%{?_isa} = %{audver}
 
 %description -n audacious-visualization-cairo-spectrum
 Cairo spectrum analyzer visualization plugin for Audacious media
@@ -1575,7 +1603,7 @@ Summary:	Audacious media player - gl-spectrum visualization plugin
 Summary(pl.UTF-8):	Wtyczka wizualizacji gl-spectrum odtwarzacza multimedialnego Audacious
 License:	GPL v2+
 Group:		X11/Applications/Sound
-Requires:	audacious = %{audver}
+Requires:	audacious%{?_isa} = %{audver}
 
 %description -n audacious-visualization-gl-spectrum
 OpenGL spectrum analyzer visualization plugin for Audacious media
@@ -1590,8 +1618,8 @@ Summary:	Audacious media player - gl-spectrum-qt visualization plugin
 Summary(pl.UTF-8):	Wtyczka wizualizacji gl-spectrum-qt odtwarzacza multimedialnego Audacious
 License:	GPL v2+
 Group:		X11/Applications/Sound
-Requires:	audacious = %{audver}
-Requires:	audacious-libs-qt = %{audver}
+Requires:	audacious%{?_isa} = %{audver}
+Requires:	audacious-libs-qt%{?_isa} = %{audver}
 
 %description -n audacious-visualization-gl-spectrum-qt
 OpenGL spectrum analyzer visualization plugin for Audacious media
@@ -1606,8 +1634,8 @@ Summary:	Audacious media player - qt-spectrum visualization plugin
 Summary(pl.UTF-8):	Wtyczka wizualizacji qt-spectrum odtwarzacza multimedialnego Audacious
 License:	GPL v2+
 Group:		X11/Applications/Sound
-Requires:	audacious = %{audver}
-Requires:	audacious-libs-qt = %{audver}
+Requires:	audacious%{?_isa} = %{audver}
+Requires:	audacious-libs-qt%{?_isa} = %{audver}
 
 %description -n audacious-visualization-qt-spectrum
 Spectrum analyzer visualization plugin for Audacious media player. For
@@ -1622,32 +1650,31 @@ Summary:	Audacious media player - vumeter visualization plugin
 Summary(pl.UTF-8):	Wtyczka wizualizacji vumeter odtwarzacza multimedialnego Audacious
 License:	GPL v2+
 Group:		X11/Applications/Sound
-Requires:	audacious = %{audver}
-Requires:	audacious-libs-gtk = %{audver}
+Requires:	audacious%{?_isa} = %{audver}
+Requires:	audacious-libs-gtk%{?_isa} = %{audver}
 
 %description -n audacious-visualization-vumeter
 VU meter visualization plugin for Audacious media player. For GTK
 interface
 
 %description -n audacious-visualization-vumeter -l pl.UTF-8
-Wskaźnik wysterowania dla odtwarzacza multimedialnego Audacious Dla
+Wskaźnik wysterowania dla odtwarzacza multimedialnego Audacious dla
 interfejsu GTK.
-
 
 %package -n audacious-visualization-vumeter-qt
 Summary:	Audacious media player - vumeter-qt visualization plugin
 Summary(pl.UTF-8):	Wtyczka wizualizacji vumeter-qt odtwarzacza multimedialnego Audacious
 License:	GPL v2+
 Group:		X11/Applications/Sound
-Requires:	audacious = %{audver}
-Requires:	audacious-libs-qt = %{audver}
+Requires:	audacious%{?_isa} = %{audver}
+Requires:	audacious-libs-qt%{?_isa} = %{audver}
 
 %description -n audacious-visualization-vumeter-qt
 VU meter visualization plugin for Audacious media player. For QT
 interface
 
 %description -n audacious-visualization-vumeter-qt -l pl.UTF-8
-Wskaźnik wysterowania dla odtwarzacza multimedialnego Audacious Dla
+Wskaźnik wysterowania dla odtwarzacza multimedialnego Audacious dla
 interfejsu QT.
 
 %prep
@@ -1748,7 +1775,8 @@ EOF
 
 %build
 %meson \
-	%{!?with_bs2b:--Dbs2b=false}
+	%{!?with_bs2b:--Dbs2b=false} \
+	-Dstreamtuner=true
 
 %meson_build
 
@@ -2047,6 +2075,11 @@ rm -rf $RPM_BUILD_ROOT
 %defattr(644,root,root,755)
 %doc src/statusicon-qt/LICENSE
 %{_libdir}/audacious/General/statusicon-qt.so
+
+%files -n audacious-general-streamtuner
+%defattr(644,root,root,755)
+%doc src/streamtuner/LICENSE
+%{_libdir}/audacious/General/streamtuner.so
 
 %files -n audacious-input-aac
 %defattr(644,root,root,755)
